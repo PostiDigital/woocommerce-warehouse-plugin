@@ -55,7 +55,7 @@ Add information to configure the warehouse settings:
 - **TEST Username** -  this is API key for the test environment of the Glue, which is provided by Posti. 
 - **TEST Pasword**  – this is API password for the test environment of the Glue, which is provided by Posti.
 - **Delivery service** - Select either Posti Warehouse or Dropshipping, this determines which delivery methods are available when you map shipping options..
-- **Do not process partial orders** - Do not send order to Posti warehouse when order contains products from other, 3rd party/non-Posti locations.
+- **Do not process partial orders** - Do not send order to Posti warehouse when the order also contains products from other, 3rd party/non-Posti locations.
 - **Default stock type** - select service you are mainly using (warehouse or dropshipping). You can change the value when you add new products.
   - **Posti Warehouse** - product is stocked by Posti warehouse
   - **Dropshipping** - product is stocked and order is fulfilled by supplier. 
