@@ -356,8 +356,6 @@ if (!class_exists(__NAMESPACE__ . '\Posti_Warehouse_Frontend')) {
 			// Return if the customer has not yet chosen a postcode
 			if (empty($shipping_postcode)) {
 				$error_msg = Posti_Warehouse_Text::error_empty_postcode();
-			} else if (!is_numeric($shipping_postcode)) {
-				$error_msg = Posti_Warehouse_Text::error_invalid_postcode($shipping_postcode);
 			} else {
 				try {
 					$options_array = $this->fetch_pickup_point_options(
@@ -433,7 +431,7 @@ if (!class_exists(__NAMESPACE__ . '\Posti_Warehouse_Frontend')) {
 					);
 				}
 
-				if ('other' === $selected_point || $is_klarna || !$options_array) {
+				if ('other' === $selected_point || $is_klarna) {
 					$custom_field_title = $is_klarna ? Posti_Warehouse_Text::pickup_address() : Posti_Warehouse_Text::pickup_address_custom();
 					$custom_field = array(
 						'name' => 'posti_warehousecustom_pickup_point',
@@ -491,6 +489,8 @@ if (!class_exists(__NAMESPACE__ . '\Posti_Warehouse_Frontend')) {
 			$pickup_point = WC()->session->get(str_replace('wc_', 'woo_', $this->core->prefix) . '_pickup_point');
 			$custom_address = isset($pickup_point) && isset($pickup_point['custom_address']) ? $pickup_point['custom_address'] : false;
 			$capability = isset($types['hideoutdoors']) ? '!outdoors' : '';
+
+
 
 			$pickup_point_data = $this->fetch_pickup_point_option_array(
 				$shipping_postcode, $shipping_address,

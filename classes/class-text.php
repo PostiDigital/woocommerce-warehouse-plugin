@@ -153,13 +153,6 @@ class Posti_Warehouse_Text {
 		return __('Empty postcode. Please check your address information.', 'posti-warehouse');
 	}
 	
-	public static function error_invalid_postcode( $shipping_postcode) {
-		return sprintf(
-			/* translators: $shipping_postcode, not translatable */
-			esc_attr__('Invalid postcode "%1$s". Please check your address information.', 'posti-warehouse'),
-			esc_attr($shipping_postcode));
-	}
-	
 	public static function error_pickup_point_not_provided() {
 		return __('Please choose a pickup point.', 'posti-warehouse');
 	}
@@ -205,7 +198,7 @@ class Posti_Warehouse_Text {
 	}
 	
 	public static function field_reject_partial_orders() {
-		return __('Reject partial orders', 'posti-warehouse');
+		return __('Do not process partial orders', 'posti-warehouse');
 	}
 
 	public static function field_type() {
